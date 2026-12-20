@@ -8,12 +8,13 @@ No video generation model or local GPU is required. **Generation and visual revi
 
 ## Demo video
 
-<!-- DEMO_VIDEO: Replace the following block with a public, authorized side-by-side video URL. -->
-> **Original and replacement, side by side** · Video pending<br>
-> 28 seconds · 21 shots · 1920 × 1080 · 24 fps<br>
-> Watch for the camera roll during ascent, the hand reaching for a falling object and the head-first dive toward the sea.
+**Original on the left · Character replacement on the right** · 28 seconds · 21 shots · 1080p · 24 fps
 
-The source clip and character sheet are excluded from this release. The [shot list](config/shots.example.yaml) describes the timing and reference views used in the experiment.
+https://github.com/user-attachments/assets/873e0bc9-014e-41d8-90d0-78405ac308d7
+
+Watch the hand reaching for the falling object at 00:07 and the movement of the hair and coat during the dive at 00:12.
+
+The standalone source clip and character sheet are not included. The [shot list](config/shots.example.yaml) describes the timing and reference views used in the experiment.
 
 ## How the shared frame works
 
