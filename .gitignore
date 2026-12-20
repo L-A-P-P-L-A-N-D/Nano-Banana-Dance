@@ -1,0 +1,70 @@
+# Secrets & Environment Variables (NEVER COMMIT API KEYS)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+api_key*
+
+# Runtime Workspace Data & Heavy Media Assets
+input/
+work/
+output/
+assets/views/
+backups/
+scratch/
+api_grids/
+
+# Media Files
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.m4v
+*.webm
+*.mpeg
+*.mpg
+*.wmv
+*.m2ts
+*.ts
+*.gif
+*.aac
+*.wav
+*.mp3
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Keep documentation media if explicitly placed under docs/assets/
+!docs/assets/*.png
+!docs/assets/*.jpg
+!docs/assets/*.gif
+
+# Local User Configs (commit only *.example.yaml)
+config/*
+!config/*.example.yaml
+
+# Python & OS
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+__MACOSX/
+._*
+.cache/
+*.log
+*.local.*
+.idea/
+.vscode/
+Thumbs.db
