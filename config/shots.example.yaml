@@ -1,0 +1,335 @@
+# Shot Routing Configuration Example (Full 28.00s / 21-Shot High-Dynamic Anime OP)
+# Copy to `config/shots.yaml` and customize timestamps, ref_views, passthrough_frames, and prompt_notes.
+
+timeline:
+  t0_offset_sec: 0.0
+  total_duration_sec: 28.0
+
+shots:
+  - id: "shot_01"
+    start_sec: 0.000000
+    end_sec: 0.833333
+    fps_work: 12
+    ref_views:
+      - "ref_front.png"
+      - "ref_side_right.png"
+      - "ref_staff_axis_roll.png"
+    description: "地面橙金爆发强光蹬离仰冲 → 极近景迎面/右侧脸掠过镜头 → 纯背影沿刚性法杖轴顺时针螺旋滚转直冲云霄"
+    prompt_notes: "Frames 0-3 rocket upward from golden-orange ground burst toward the camera; Frames 4-5 are dramatic hero closeups rushing right past the lens; Frames 6-9 whip upward into pure dorsal rear view (NO boulders/cliffs!) as her body rolls monotonically clockwise around the central Z-axis mechanical staff with wide wind-fluttering coat wings and counter-clockwise trailing hair/coat inertia plunging into white-lavender cloud mist. Completely erase bottom-left white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.14
+      fog_overlay_strength: 0.05
+      motion_blur_weight: 0.65
+      tolerance_mode: "motion_launch"
+
+  - id: "shot_02"
+    start_sec: 0.833333
+    end_sec: 1.500000
+    fps_work: 12
+    ref_views:
+      - "ref_back.png"
+      - "ref_staff_axis_roll.png"
+    description: "穿行高空亮白/淡紫云海，延续纯背影螺旋滚转与云雾半遮挡攀升并擦除左下角演职员表"
+    prompt_notes: "Character ascends away along the Z-axis through luminous white-lavender high-altitude clouds with dynamic mist semi-occlusion, continuing her pure dorsal-back clockwise roll around the central Z-axis staff (ZERO horizontal sideways stick!). Match exact atmospheric cloud translucency and low-contrast mist blending over her white-grey coat, twin-tails, and mechanical staff. Completely remove bottom-left white staff credits."
+    postprocess:
+      ambient_blend: 0.16
+      fog_overlay_strength: 0.24
+      motion_blur_weight: 0.20
+      tolerance_mode: "heavy_fog"
+
+  - id: "shot_03"
+    start_sec: 1.500000
+    end_sec: 2.333333
+    fps_work: 12
+    ref_views:
+      - "ref_back.png"
+      - "ref_side_left.png"
+    description: "浓厚亮白云雾破云而出，冲入蓝青紫色星云天际并向左上方弧线拉远"
+    prompt_notes: "Frames 0-1 emerge from dense bright white cloud mist (very soft low-contrast misty silhouette); Frames 2-9 break above the glowing cloud deck into vibrant blue-purple starry sky as a small distant rear silhouette banking up-left. Never draw an oversized or high-contrast sticker; strictly match exact small scale and cloud haze. Completely remove bottom-left white staff credits."
+    postprocess:
+      ambient_blend: 0.17
+      fog_overlay_strength: 0.22
+      motion_blur_weight: 0.30
+      tolerance_mode: "heavy_fog"
+
+  - id: "shot_04"
+    start_sec: 2.333333
+    end_sec: 4.000000
+    fps_work: 12
+    ref_views:
+      - "ref_side_left.png"
+      - "ref_side_right.png"
+      - "ref_top.png"
+    description: "深邃银河星空中远景弧线俯冲掠过，直至民航客机机头与双引擎完整入画"
+    prompt_notes: "Deep starry Milky Way nebula night sky. Character is a tiny distant silhouette flying along a sweeping downward-then-upward arc (frames 0-11 curving down across starry sky, frames 12-19 streaking upward along the right edge of the rising commercial airliner fuselage with subtle warm sparkles). Keep the commercial airliner nose, wings, and twin jet turbine engines 100% structurally faithful and completely erase the bottom-left white staff credit text."
+    postprocess:
+      ambient_blend: 0.15
+      fog_overlay_strength: 0.04
+      motion_blur_weight: 0.50
+      tolerance_mode: "distant_aerial"
+
+  - id: "shot_05"
+    start_sec: 4.000000
+    end_sec: 5.333333
+    fps_work: 12
+    ref_views:
+      - "ref_side_left.png"
+      - "ref_back.png"
+      - "ref_top.png"
+    description: "贴近民航客机机身与暖黄舷窗盘旋翻越机脊（左下角 Staff 文字擦除）"
+    prompt_notes: "Character spirals closely around the giant commercial airliner fuselage and glowing warm-yellow passenger cabin windows above blue cloud/Earth backdrop. Preserve airliner fuselage/windows 100% and erase bottom-left white staff credits."
+    postprocess:
+      ambient_blend: 0.14
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.55
+      tolerance_mode: "motion_launch"
+
+  - id: "shot_06"
+    start_sec: 5.333333
+    end_sec: 6.000000
+    fps_work: 12
+    passthrough_frames: [1, 2, 3, 4, 5, 6]
+    passthrough_erase_text_zone: "bottom_left"
+    ref_views:
+      - "ref_side_left.png"
+    description: "客机机翼高空大倾角滚转（#01-#06 无人物单帧直通去字，仅处理首尾含人物帧 #00/#07）"
+    prompt_notes: "High-altitude banking camera roll around commercial airliner wing, sunlit cloud sea, and blue Earth curvature. Replace foreground character leg/boot in frame 0 and shoulder/coat in frame 7, and completely erase bottom-left white staff credits."
+    postprocess:
+      ambient_blend: 0.12
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.50
+      tolerance_mode: "distant_aerial"
+
+  - id: "shot_07"
+    start_sec: 6.000000
+    end_sec: 7.000000
+    fps_work: 12
+    ref_views:
+      - "ref_side_left.png"
+      - "ref_front.png"
+    description: "海岸夜景上空左侧骑乘伴飞与杖头发光挂绳手机即将松脱特写（擦除左下与右上演职员表）"
+    prompt_notes: "Hero medium-closeup left-side riding shot gliding left across glowing cyan-blue night-city coastline and deep indigo cloud sky. Keep the glowing silver-white strapped smartphone dangling from the front dual-fork head of her black-and-red mechanical staff in every frame (including hands closeup in frames 9-11). Erase ONLY bottom-left and top-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.19
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.18
+      tolerance_mode: "hero_medium"
+
+  - id: "shot_08"
+    start_sec: 7.000000
+    end_sec: 8.666667
+    fps_work: 12
+    ref_views:
+      - "ref_side_left.png"
+      - "ref_front.png"
+    description: "挂绳发光银白手机从杖头意外脱手飞起，主角惊讶脸红、单手持杖连环伸手扑捞落空（擦除右上演职员表）"
+    prompt_notes: "Against deep starry indigo-blue clouds and glowing cyan coastline below, the strapped glowing silver-white smartphone slips off the front tip of her mechanical staff and tumbles through the upper-center air. Keep the tumbling smartphone 100% intact at its exact coordinates; right hand holds the staff while left black-gloved hand reaches repeatedly trying to catch it; eyes stay locked on the tumbling phone transitioning from startled -> anxious flustered blush -> determined urgency. Erase ONLY top-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.19
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.15
+      tolerance_mode: "hero_medium"
+
+  - id: "shot_09"
+    start_sec: 8.666667
+    end_sec: 9.750000
+    fps_work: 12
+    ref_views:
+      - "ref_front.png"
+      - "ref_top.png"
+    description: "银白挂绳手机旋转坠过左前景镜头，主角在银河星空下调头急坠并倒立焦急探手猛追（擦除右上演职员表）"
+    prompt_notes: "Keep the foreground tumbling silver-white strapped smartphone in frames 0-7 100% intact. Behind it, character banks sharply and dives at full speed under the Milky Way, swooping upside-down into a dramatic medium-closeup in frames 11-12 reaching her black-gloved hand toward the falling phone. Erase ONLY top-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.19
+      fog_overlay_strength: 0.04
+      motion_blur_weight: 0.40
+      tolerance_mode: "distant_aerial"
+
+  - id: "shot_10"
+    start_sec: 9.750000
+    end_sec: 11.250000
+    fps_work: 12
+    passthrough_frames: [1]
+    passthrough_erase_text_zone: "top_right"
+    ref_views:
+      - "ref_back_inverted_dive.png"
+    description: "头朝下倒立背影垂直扎入厚重紫灰云海（#01 纯云雾空帧直通去字；挂载 180° 预旋转倒置背影 ref_back_inverted_dive.png）"
+    prompt_notes: "CRITICAL INVERTED HEAD-DOWN DIVING POSTURE (`ref_back_inverted_dive.png`): Character dives HEAD-FIRST UPSIDE-DOWN straight into the ocean below (boots, fox tail, flaring coat hem, and foreshortened rear staff cap at top-right; head, fox ears, and twin-tails at bottom-left; ZERO horizontal stick!). Match swirling purple-grey cloud mist occlusion. Erase ONLY top-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.20
+      fog_overlay_strength: 0.26
+      motion_blur_weight: 0.35
+      tolerance_mode: "heavy_fog"
+
+  - id: "shot_11"
+    start_sec: 11.250000
+    end_sec: 12.666667
+    fps_work: 12
+    ref_views:
+      - "ref_back.png"
+      - "ref_top_vertical_down.png"
+      - "ref_front.png"
+      - "ref_side_right.png"
+    description: "夜景海湾三段俯冲捞回手机：#00-#01背影扎海 -> #02-#13竖直朝下俯冲探手抓回手机 -> #14-#16拉起改平右飞微笑"
+    prompt_notes: "Frames #00-#01 top-down vertical plunge into dark sparkling ocean; Frames #02-#13 inverted head-down vertical dive with mechanical staff pointing straight down at the sea (ZERO horizontal stick) snatching the glowing white smartphone at #10-#13; Frames #14-#16 pull up into right-profile cruise smiling warmly at recovered phone. Erase ONLY top-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.19
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.45
+      tolerance_mode: "motion_launch"
+
+  - id: "shot_12"
+    start_sec: 12.666667
+    end_sec: 13.500000
+    fps_work: 12
+    passthrough_frames: [1]
+    ref_views:
+      - "ref_side_right.png"
+      - "ref_back.png"
+    description: "满月前右侧骑乘横向疾掠并拉升冲出画面（#01 纯满月无人物帧直通略过）"
+    prompt_notes: "Hero right-profile side riding shot streaking left-to-right toward a giant glowing white full moon (frames 0-3), then banking steeply up-right in medium-closeup (frames 4-9) in clean white-grey hooded coat on mechanical staff."
+    postprocess:
+      ambient_blend: 0.14
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.35
+      tolerance_mode: "hero_medium"
+
+  - id: "shot_13"
+    start_sec: 13.500000
+    end_sec: 14.833333
+    fps_work: 12
+    ref_views:
+      - "ref_side_left.png"
+      - "ref_front.png"
+    description: "夜海贴水极速向左前滑翔激起巨型湛蓝 V 字水花尾迹（擦除右下角演职员表）"
+    prompt_notes: "High-speed low-altitude ocean skimming left/down-left inches above dark night sea, kicking up a glowing cyan-blue V-shaped water spray wake behind her. Keep water spray wake intact and erase bottom-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.14
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.40
+      tolerance_mode: "distant_aerial"
+
+  - id: "shot_14"
+    start_sec: 14.833333
+    end_sec: 16.500000
+    fps_work: 12
+    ref_views:
+      - "ref_side_left.png"
+      - "ref_front.png"
+      - "ref_side_right.png"
+    description: "贴水三段回旋特写：#00-#02左下切入 -> #03-#09纯正面双腿夹杖冲镜欢笑 -> #10-#19双手紧握法杖侧倾掠水回旋"
+    prompt_notes: "Hero frontal showcase rushing right up to the camera over splashing blue sea spray (frames 0-9 joyful expression), then banking right/forward across tilted blue ocean spray with BOTH black-gloved hands gripping the mechanical staff tightly (frames 10-18); frame 19 bright blue water splash. Erase bottom-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.13
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.20
+      tolerance_mode: "hero_medium"
+
+  - id: "shot_15"
+    start_sec: 16.500000
+    end_sec: 17.833333
+    fps_work: 12
+    passthrough_frames: [1]
+    passthrough_erase_text_zone: "bottom_right"
+    ref_views:
+      - "ref_side_left.png"
+      - "ref_back.png"
+    description: "水花转场切入海岸夜色高架桥（#01 纯水花无人物单帧直通去字），俯冲逼近发光夜行列车"
+    prompt_notes: "Sweeping dive over coastal night lights toward an illuminated passenger train crossing a long bridge. Erase bottom-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.14
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.45
+      tolerance_mode: "distant_aerial"
+
+  - id: "shot_16"
+    start_sec: 17.833333
+    end_sec: 19.750000
+    fps_work: 12
+    passthrough_frames: [22]
+    ref_views:
+      - "ref_back.png"
+      - "ref_bottom.png"
+    description: "夜行高架电车三段穿梭：#00-#08贴窗正背影疾驰 -> #09-#15桥底仰拍掠过 -> #16-#21正背影扎入树林"
+    prompt_notes: "High-speed night chase weaving alongside and underneath an illuminated green passenger train on a steel viaduct, then diving into dark green forest trees. Erase bottom-right white Japanese staff credits."
+    postprocess:
+      ambient_blend: 0.14
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.50
+      tolerance_mode: "motion_launch"
+
+  - id: "shot_17"
+    start_sec: 19.750000
+    end_sec: 21.583333
+    fps_work: 12
+    passthrough_frames: [20, 21]
+    ref_views:
+      - "ref_side_right.png"
+      - "ref_back.png"
+    description: "幽暗暮色森林枝叶间极速穿梭与右侧骑乘中近景拉升（#20-#21 纯林间月光无人物帧直通）"
+    prompt_notes: "Weaving at high speed through twilight purple-green forest canopy (frames 0-11 agile rear/side dodges; frames 12-19 hero right-profile medium shot riding smoothly up-right out of frame toward #20)."
+    postprocess:
+      ambient_blend: 0.15
+      fog_overlay_strength: 0.05
+      motion_blur_weight: 0.40
+      tolerance_mode: "hero_medium"
+
+  - id: "shot_18"
+    start_sec: 21.583333
+    end_sec: 23.250000
+    fps_work: 12
+    passthrough_frames: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    ref_views:
+      - "ref_back.png"
+      - "ref_side_right.png"
+    description: "冲出森林树冠直奔巨型满月剪影（#00 及 #04-#17 无人物满月单帧直通，仅处理 #01-#03 与 #18-#19）"
+    prompt_notes: "Bursting out of forest treetops silhouetted directly against a gigantic glowing white full moon in frames 1-3, and tiny silhouette re-emerging at upper-left below the moon in frames 18-19."
+    postprocess:
+      ambient_blend: 0.14
+      fog_overlay_strength: 0.08
+      motion_blur_weight: 0.25
+      tolerance_mode: "distant_aerial"
+
+  - id: "shot_19"
+    start_sec: 23.250000
+    end_sec: 25.000000
+    fps_work: 12
+    ref_views:
+      - "ref_side_right.png"
+      - "ref_back.png"
+    description: "星海湾岸上空唯美右侧脸中近景平稳巡航与向前远去"
+    prompt_notes: "Calm medium-closeup panning left-to-right across a sparkling starry sea bay and dark mountain ridge (frames 0-17 smooth right-profile cruise with gentle night-breeze waves in her twin-tails and hooded coat, banking away into distance at frames 18-20)."
+    postprocess:
+      ambient_blend: 0.13
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.12
+      tolerance_mode: "hero_medium"
+
+  - id: "shot_20"
+    start_sec: 25.000000
+    end_sec: 26.166667
+    fps_work: 12
+    passthrough_frames: [1, 4]
+    ref_views:
+      - "ref_back.png"
+    description: "前景白色兔子挂饰飘过，远景主角正背影直飞向朝阳炫光（#01/#04 无人物单帧直通）"
+    prompt_notes: "Dazzling morning sunrise above blue cloud sea. Keep the white plush bunny charm floating in the foreground 100% intact; replace only the small distant rear silhouette flying into the golden-white sun flare (frames 2-13)."
+    postprocess:
+      ambient_blend: 0.15
+      fog_overlay_strength: 0.12
+      motion_blur_weight: 0.20
+      tolerance_mode: "distant_aerial"
+
+  - id: "shot_21"
+    start_sec: 26.166667
+    end_sec: 28.000000
+    fps_work: 12
+    mode: "passthrough"
+    ref_views: []
+    description: "破晓晴空、日出海面、电线杆、隧道白光与神社鸟居纯空镜蒙太奇（无人物无文字原画直通）"
+    prompt_notes: "Pure empty scenery montage without character or text — lossless passthrough."
+    postprocess:
+      ambient_blend: 0.0
+      fog_overlay_strength: 0.0
+      motion_blur_weight: 0.0
+      tolerance_mode: "passthrough"

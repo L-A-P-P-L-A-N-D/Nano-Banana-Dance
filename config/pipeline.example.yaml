@@ -1,0 +1,94 @@
+# Global Pipeline Configuration Template
+# Copy to `config/pipeline.yaml` and customize paths / character profile.
+# NEVER put real API keys in this file — export GEMINI_API_KEY or use tools/secure_keychain_setup.py.
+
+project:
+  name: "Nano Banana Dance"
+  target_width: 1920
+  target_height: 1080
+  native_fps: 24
+  work_fps: 12
+
+character:
+  replace_target: "the original witch character and her wooden broomstick"
+  short_label: "the fox-eared twin-tail anime girl and her black-and-red mechanical staff"
+  description: >-
+    2010s cel-shaded anime style matching the 6-view turnaround sheet: upright furry fox ears,
+    wavy warm-brown twin ponytails, red-and-white horizontal striped headband, black choker,
+    oversized white-grey hooded long coat with black double stripes, black shorts, black fingerless gloves,
+    striped dark calf socks, dark boots with red soles, uniform warm-brown fluffy fox tail,
+    and the long black-and-red mechanical staff.
+  forbidden_remnants: >-
+    NO witch hat, NO purple/black cloak, NO wooden broom. Let her billowing white-grey long coat
+    and twin ponytails naturally occupy the dynamic silhouette space of the original cloak.
+
+paths:
+  source_video: "input/source_full_28s.mp4"
+  char_6view: "input/char_6view_cel.png"
+  views_dir: "assets/views"
+  work_dir: "work"
+  api_grids_dir: "work/api_grids"
+  state_file: "work/state.json"
+  audio_file: "work/audio_full_28s.aac"
+  audio_4s_file: "work/audio_4s.aac"
+  shots_work_dir: "work/shots"
+  output_final: "output/full_28s_final.mp4"
+  output_compare: "output/full_28s_compare.mp4"
+  output_mvp_4s_final: "output/mvp_4s_final.mp4"
+  output_mvp_4s_compare: "output/mvp_4s_compare.mp4"
+  output_incremental_final: "output/extended_latest_final.mp4"
+  output_incremental_compare: "output/extended_latest_compare.mp4"
+  run_report: "output/run_report.md"
+
+milestones:
+  - "shot_11"
+  - "shot_16"
+
+grid:
+  # Seamless 2x2 16:9 canvas (ZERO borders, ZERO dividing lines, ZERO text)
+  canvas_width: 2560
+  canvas_height: 1440
+  panel_width: 1280
+  panel_height: 720
+
+qc:
+  ssim_anchor_threshold: 0.78
+  max_retries: 3
+  min_identity_score: 7
+  min_pose_alignment_score: 7
+  critical_defects:
+    - "witch_hat_bleed"
+    - "wooden_broom_bleed"
+    - "severe_anatomy_error"
+    - "character_missing"
+    - "wrong_grid_alignment"
+    - "missing_story_prop"
+    - "stiff_mismatched_expression"
+    - "wrong_staff_orientation"
+
+api:
+  # "gemini_rest" for automated CLI runs via Official Gemini API, or "antigravity_builtin" for agent-driven execution
+  provider: "gemini_rest"
+  gemini_rest:
+    api_key_env: "GEMINI_API_KEY"
+    keychain_service: "AGY_ANIME_GEMINI_API_KEY"
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+    vlm_model: "gemini-3-flash-preview"
+    image_model: "gemini-nano-banana-3"
+  openai_compatible:
+    api_key_env: "OPENAI_API_KEY"
+    base_url: "https://api.openai.com/v1"
+    vlm_model: "gpt-4o"
+    image_model: "gpt-image-1"
+
+postprocess:
+  # Stage 4 Pure-CPU Anime Photography Post-Processing Parameters
+  ambient_blend_default: 0.15       # Low-frequency ambient color temp & luminance envelope alignment (0.12 ~ 0.20)
+  ambient_blur_sigma: 48.0          # Gaussian sigma for ambient light field extraction
+  text_safe_bottom_ratio: 0.22      # Mask ratio excluding original subtitle/credit zones from ambient light sampling
+  bloom_top_percentile: 85.0        # Top 15% highlight extraction threshold
+  bloom_blur_sigma: 28.0            # Highlight Screen bloom spread radius
+  bloom_opacity: 0.17               # Screen blend opacity (0.15 ~ 0.20)
+  deflicker_window: 3               # Intra-shot temporal luminance smoothing window
+  deflicker_strength: 0.45          # Temporal luminance smoothing weight
+  film_grain_strength: 0.022        # 2010s anime photography subtle film grain (0.020 ~ 0.025)
